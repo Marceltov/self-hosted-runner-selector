@@ -29,7 +29,7 @@ jobs:
       runner: ${{ steps.select.outputs.runner }}
     steps:
       - id: select
-        uses: MarcelBruckner-Homelab/self-hosted-runner-selector@v1
+        uses: Marceltov/self-hosted-runner-selector@v1
         with:
           org: <ORG_NAME>                    # or: repository: owner/repo (defaults to current)
           primary-labels: self-hosted,docker # probed AND used as runs-on when available
