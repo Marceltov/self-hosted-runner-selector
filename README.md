@@ -1,13 +1,13 @@
 # self-hosted-runner-selector
 
-[![Pairs with github-runner](https://img.shields.io/badge/pairs_with-github--runner-2088FF?logo=githubactions&logoColor=white)](https://github.com/MarcelBruckner-Homelab/github-runner)
+[![Pairs with github-runner](https://img.shields.io/badge/pairs_with-github--runner-2088FF?logo=githubactions&logoColor=white)](https://github.com/Marceltov/github-runner)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 A GitHub composite action that picks a **self-hosted** runner when a matching
 one is online and falls back to a **GitHub-hosted** runner when none are — so a
 job never queues for up to 24h against an offline self-hosted runner.
 
-> 🔗 **Pairs with [`github-runner`](https://github.com/MarcelBruckner-Homelab/github-runner)** —
+> 🔗 **Pairs with [`github-runner`](https://github.com/Marceltov/github-runner)** —
 > a self-hosted GitHub Actions runner fleet with per-runner Docker-in-Docker
 > isolation. Register your runners there; use this action so consumer workflows
 > fall back to GitHub-hosted runners instead of queuing when the fleet is offline.
