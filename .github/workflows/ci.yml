@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: actionlint
+        run: docker run --rm -v "$PWD":/repo -w /repo rhysd/actionlint:latest -color
+      - name: ShellCheck the action's script
+        run: |
+          yq '.runs.steps[].run' action.yml > "$RUNNER_TEMP/select.sh"
+          shellcheck -s bash "$RUNNER_TEMP/select.sh"
+
+  fallback:
+    name: Falls back without a token
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - id: select
+        uses: ./
+        with:
+          org: Marceltov
+          primary-labels: self-hosted,docker
+          fallback-labels: ubuntu-latest
+          token: ''
+      - name: The answer is the fallback
+        env:
+          RUNNER: ${{ steps.select.outputs.runner }}
+          ONLINE: ${{ steps.select.outputs.online }}
+        run: |
+          echo "runner=$RUNNER online=$ONLINE"
+          test "$RUNNER" = '["ubuntu-latest"]'
+          test "$ONLINE" = false
