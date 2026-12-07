@@ -124,6 +124,8 @@ runs:
         fi
 
         echo "Probed $target -> online primaries: $count (need $required) -> runs-on: $runner"
-        echo "runner=$runner" >> "$GITHUB_OUTPUT"
-        echo "online=$online" >> "$GITHUB_OUTPUT"
-        echo "count=$count" >> "$GITHUB_OUTPUT"
+        {
+          echo "runner=$runner"
+          echo "online=$online"
+          echo "count=$count"
+        } >> "$GITHUB_OUTPUT"

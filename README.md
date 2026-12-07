@@ -108,3 +108,7 @@ token and `online`/`count` outputs.
 ## License
 
 [MIT](LICENSE)
+
+## Contributing
+
+CI runs actionlint on the workflows, ShellCheck on the action's script (taken out of `action.yml` with `yq`), and the action itself without a token, which must fall back to `ubuntu-latest`.
